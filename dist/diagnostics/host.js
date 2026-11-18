@@ -78,14 +78,16 @@ export async function createDiagnosticHost(input, options = {}) {
                     import('@deepseek-ai/dsh-session'), import('@deepseek-ai/dsh-session-projection'),
                     import('@deepseek-ai/dsh-agent'), import('@deepseek-ai/dsh-tools'),
                     import('@deepseek-ai/dsh-system-prompt'), import('@deepseek-ai/dsh-agent-loop'),
+                    import('@deepseek-ai/dsh-tool-executor-native'),
                 ]);
             }
             catch {
                 throw new SapAiCoreError('DIAGNOSTIC_UNAVAILABLE', 'config', 'install the documented optional DSH Agent peers for tools diagnostics');
             }
-            const [sessions, projections, agents, tools, prompts, loop] = modules;
+            const [sessions, projections, agents, tools, prompts, loop, executor] = modules;
             for (const plugin of [sessions.default, projections.default, agents.default, tools.default])
                 await ctx.plugin(plugin);
+            await ctx.plugin(executor);
             await ctx.plugin(prompts.default, { includeHarnessIdentity: false, includeRuntimeContext: false });
             await ctx.plugin(loop.default, {});
         }

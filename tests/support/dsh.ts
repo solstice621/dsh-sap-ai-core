@@ -7,6 +7,7 @@ import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection';
 import AgentRegistry from '@deepseek-ai/dsh-agent';
 import AgentLoop from '@deepseek-ai/dsh-agent-loop';
 import Tools from '@deepseek-ai/dsh-tools';
+import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native';
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt';
 import * as retry from '@deepseek-ai/dsh-llm-retry';
 import * as sap from '../../src/index.js';
@@ -37,6 +38,7 @@ export async function harness(options: Options, agents = false, retryFirst = fal
     fibers.push(ctx.plugin(AgentLoop, {}));
   }
   for (const fiber of fibers) await fiber;
+  if (agents) await ctx.plugin(NativeToolExecutor);
   if (agents && retryFirst) await ctx.plugin(retry);
   const plugin = ctx.plugin(sap, options); await plugin;
   if (agents && !retryFirst) await ctx.plugin(retry);

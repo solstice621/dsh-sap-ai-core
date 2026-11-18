@@ -1,14 +1,14 @@
 # 配置与安装
 
-插件安装为普通 Cordis/DSH provider。开发和独立验收基线为 Node 24.19.0、npm 11.17.0、DSH 0.2.1-rc.5 和 Cordis 4.0.5。声明 Node >=24.19.0 <25；DSH 版本仅声明精确的 0.2.1-rc.5。
+插件安装为普通 Cordis/DSH provider。开发和独立验收基线为 Node 24.19.0、npm 11.17.0、DSH 0.2.2-rc.3 和 Cordis 4.1.0。安装要求为 Node `>=24.19.0 <25` 和 DSH `>=0.2.2-rc.2`。
 
 ## 安装和模型选择
 
 使用 DSH 插件安装界面安装 GitHub 仓库或 Release tgz。命令行方式如下；桌面版先正常退出应用，安装后重新打开：
 
 ~~~sh
-dsh plugin --profile desktop add github:solstice621/dsh-sap-ai-core#v0.1.0-rc.4
-# 或使用预编译归档
+dsh plugin --profile desktop add github:solstice621/dsh-sap-ai-core#main
+# 或使用从同一源码构建的归档
 dsh plugin --profile desktop add /absolute/path/dsh-sap-ai-core-0.1.0-rc.4.tgz
 ~~~
 
@@ -24,15 +24,16 @@ dsh plugin --profile desktop add /absolute/path/dsh-sap-ai-core-0.1.0-rc.4.tgz
   --provider sap-ai-core-demo --model qwen-demo --level config
 ~~~
 
-完整 DSH profile 已提供所需服务；桌面应用可由自身加载器提供 peers，直接用普通 node 执行 desktop 插件目录里的 CLI 不等于在桌面宿主运行。若在普通 npm 目录使用独立诊断 CLI，需正常安装 package.json 中的必需 peers，并另行安装 @deepseek-ai/dsh-credentials-local@0.2.1-rc.5 和 @deepseek-ai/dsh-launch-environment@0.2.1-rc.5 两个可选 peers；它们负责本地凭证和诊断环境，不被复制到插件。工具诊断额外需要这些精确版本的公开 DSH 包：
+完整 DSH profile 已提供所需服务；桌面应用可由自身加载器提供 peers，直接用普通 node 执行 desktop 插件目录里的 CLI 不等于在桌面宿主运行。若在普通 npm 目录使用独立诊断 CLI，需正常安装 package.json 中的必需 peers，并另行安装 @deepseek-ai/dsh-credentials-local@0.2.2-rc.3 和 @deepseek-ai/dsh-launch-environment@0.2.2-rc.3 两个可选 peers；它们负责本地凭证和诊断环境，不被复制到插件。工具诊断还需要下列公开 DSH 包。示例使用与验收基线一致的 SDK 版本。
 
 ~~~sh
-npm install @deepseek-ai/dsh-agent@0.2.1-rc.5 \
-  @deepseek-ai/dsh-agent-loop@0.2.1-rc.5 \
-  @deepseek-ai/dsh-session@0.2.1-rc.5 \
-  @deepseek-ai/dsh-session-projection@0.2.1-rc.5 \
-  @deepseek-ai/dsh-tools@0.2.1-rc.5 \
-  @deepseek-ai/dsh-system-prompt@0.2.1-rc.5
+npm install @deepseek-ai/dsh-agent@0.2.2-rc.3 \
+  @deepseek-ai/dsh-agent-loop@0.2.2-rc.3 \
+  @deepseek-ai/dsh-session@0.2.2-rc.3 \
+  @deepseek-ai/dsh-session-projection@0.2.2-rc.3 \
+  @deepseek-ai/dsh-tools@0.2.2-rc.3 \
+  @deepseek-ai/dsh-system-prompt@0.2.2-rc.3 \
+  @deepseek-ai/dsh-tool-executor-native@0.2.2-rc.3
 ~~~
 
 ## 模型目录与可调用模型

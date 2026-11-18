@@ -104,9 +104,9 @@ export function apply(ctx, config) {
     const runtime = new SapAiCoreRuntime(ctx, plain(), ctx.fiber.entry?.options.id ?? name);
     ctx.provide('sapAiCore', runtime);
     ctx.effect(() => () => runtime.close(), 'sap-ai-core: close active requests and provider routes');
-    ctx.on('internal/config', function (_input, next) {
+    ctx.on('internal/config', (fiber, next) => {
         const raw = next();
-        if (this === ctx.fiber) {
+        if (fiber === ctx.fiber) {
             // Validate raw input before Schemastery can apply defaults or normalize UI values.
             runtime.validate(raw);
         }
@@ -122,7 +122,7 @@ export function apply(ctx, config) {
     });
     ctx.inject(['agents', 'sessionProjections'], async (child) => {
         const { registerAuthRecovery } = await import('./auth/recovery.js');
-        registerAuthRecovery(child, runtime.adapter);
+        await registerAuthRecovery(child, runtime.adapter);
     });
     ctx.inject(['agents', 'tools'], child => { child.effect(() => runtime.useToolsContext(child)); });
 }

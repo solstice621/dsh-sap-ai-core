@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 
 const execute = promisify(execFile);
 const root = process.cwd(), artifacts = resolve('artifacts');
+const dshVersion = '0.2.2-rc.3';
 const directory = await mkdtemp(join(tmpdir(), 'dsh-sap-pack-'));
 const run = (command: string, args: string[], cwd = root, env = process.env) => execute(command, args, { cwd, env, timeout: 180_000, maxBuffer: 8 * 1024 * 1024 });
 try {
@@ -22,10 +23,10 @@ try {
   for (const file of packed.files) assert.match(file.path, /^(?:dist\/|examples\/|docs\/|package\.json$|cordis\.patch\.yml$|LICENSE$|README\.md$|NOTICE\.md$)/);
   const dependencies: Record<string, string> = {
     'dsh-sap-ai-core': 'file:' + archive,
-    '@deepseek-ai/cordis': '4.0.5', '@deepseek-ai/cordis-plugin-loader': '1.0.6',
-    '@deepseek-ai/dsh-app-boot': '0.2.1-rc.5',
-    '@deepseek-ai/dsh-llm': '0.2.1-rc.5', '@deepseek-ai/dsh-credentials': '0.2.1-rc.5',
-    '@deepseek-ai/dsh-credentials-local': '0.2.1-rc.5', '@deepseek-ai/dsh-launch-environment': '0.2.1-rc.5',
+    '@deepseek-ai/cordis': '4.1.0', '@deepseek-ai/cordis-plugin-loader': '1.1.0',
+    '@deepseek-ai/dsh-app-boot': dshVersion,
+    '@deepseek-ai/dsh-llm': dshVersion, '@deepseek-ai/dsh-credentials': dshVersion,
+    '@deepseek-ai/dsh-credentials-local': dshVersion, '@deepseek-ai/dsh-launch-environment': dshVersion,
   };
   const packageFile = () => JSON.stringify({ name: 'sap-clean-profile', version: '1.0.0', private: true, type: 'module', dependencies, dsh: { profile: { bundles: ['dsh-sap-ai-core'] } } }, null, 2);
   await writeFile(join(directory, 'package.json'), packageFile());
@@ -36,14 +37,14 @@ try {
   const cli = JSON.parse((await run(process.execPath, ['node_modules/dsh-sap-ai-core/dist/cli.js', '--config', 'plugin.json', '--provider', 'sap-pack', '--model', 'packed-model'], directory, env)).stdout);
   assert.equal(cli.level, 'config'); assert.equal(cli.ok, true);
   // Add only published optional Agent packages to the isolated installation.
-  for (const name of ['agent', 'agent-loop', 'session', 'session-projection', 'tools', 'system-prompt']) dependencies['@deepseek-ai/dsh-' + name] = '0.2.1-rc.5';
+  for (const name of ['agent', 'agent-loop', 'session', 'session-projection', 'tools', 'system-prompt', 'tool-executor-native']) dependencies['@deepseek-ai/dsh-' + name] = dshVersion;
   await writeFile(join(directory, 'package.json'), packageFile());
   await run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund'], directory);
   console.log('Clean DSH Agent installation: ' + (await run(process.execPath, ['packed-profile.mjs', '--agents'], directory)).stdout.trim());
   const manifest = {
     version: JSON.parse(await readFile('package.json', 'utf8')).version,
     artifact: packed.filename, sha256: createHash('sha256').update(await readFile(archive)).digest('hex'), integrity: packed.integrity,
-    node: process.version, dsh: '0.2.1-rc.5', validatedAt: new Date().toISOString(),
+    node: process.version, dsh: dshVersion, validatedAt: new Date().toISOString(),
     cleanInstall: true, publishedImportsOnly: true, standaloneProfile: true, optionalAgentToolLoop: true, cliConfigCheck: true,
     bundleComposition: true, emptyConfiguration: true, installScriptsDisabled: true,
     fiveModelSelection: true, thinkingSelection: true, orchestrationToolLoop: true,

@@ -91,13 +91,13 @@ S5 短验收使用实际发布的 DSH 包和本插件实现，不使用 mock 代
 | --- | --- | --- |
 | Node | 24.19.0 | 开发和本机验证 |
 | npm | 11.17.0 | lockfile 和干净安装 |
-| DSH peers | 0.2.1-rc.5 | LLM、credentials、可选 Agent/Session/Tools |
-| Cordis | 4.0.5 | 插件生命周期和注入 |
-| Cordis Loader | 1.0.6 | profile、volatile 更新及重启验收 |
-| Schemastery | 3.18.5 | 可序列化配置表单 |
+| DSH peers | 安装要求 `>=0.2.2-rc.2`，打包测试使用 `0.2.2-rc.3` | LLM、credentials、可选 Agent/Session/Tools |
+| Cordis | 4.1.0 | 插件生命周期和注入 |
+| Cordis Loader | 1.1.0 | profile、volatile 更新及重启验收 |
+| Schemastery | 3.19.0 | 可序列化配置表单 |
 | undici | 8.12.3 | 唯一推理 HTTP 传输 |
 | eventsource-parser | 3.0.6 | SSE framing |
-| zod | 4.4.3 | 严格配置校验 |
+| zod | 4.6.6 | 严格配置校验 |
 | TypeScript / tsx | 6.0.3 / 4.23.15 | 编译与开发测试 |
 | OpenAI SDK | 7.45.1 | 仅开发复用对照；不进入生产传输 |
 

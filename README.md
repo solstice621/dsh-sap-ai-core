@@ -10,7 +10,7 @@ SAP AI Core 的独立 DSH 模型插件。共用一份 OAuth 认证，在 DSH 中
 
 ## 使用
 
-兼容 DSH 0.2.1-rc.5、Cordis 4.0.5、Node 24（24.19.0 起）。开发基线固定 Node 24.19.0 / npm 11.17.0。
+要求 DSH `>=0.2.2-rc.2`、Cordis 4.1.0、Node 24（24.19.0 起）。开发基线固定 Node 24.19.0 / npm 11.17.0。
 
 在 DSH 的插件安装界面输入 GitHub 地址：
 

@@ -5,6 +5,7 @@ export class SapAiCoreError extends LlmError {
     reason;
     upstreamRequestId;
     constructor(code, phase, reason, facts = {}) {
+        // The runtime accepts provider-specific failure codes, including codes received from a DSH stream.
         super(`SAP AI Core ${phase}: ${reason}`, code, {
             ...(facts.status === undefined ? {} : { status: facts.status }),
             ...(facts.requestId === undefined ? {} : { requestId: ProviderRequestId(facts.requestId) }),

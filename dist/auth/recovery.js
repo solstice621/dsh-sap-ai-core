@@ -6,8 +6,8 @@ const recordSchema = z.object({
 });
 const stateKey = (value) => JSON.stringify([value.provider, value.turn, value.step]);
 /** Optional Agent integration; standalone llm.stream still makes exactly one attempt. */
-export function registerAuthRecovery(ctx, adapter) {
-    ctx.sessionProjections.register({
+export async function registerAuthRecovery(ctx, adapter) {
+    const projection = await ctx.sessionProjections.register({
         key: 'sapAiCoreAuthRecovery', stateVersion: 1, stateSchema: z.record(z.string(), z.boolean()), init: () => ({}),
         apply(state, event) {
             if (event.type === 'step/start' || event.type === 'turn/end')
@@ -29,7 +29,7 @@ export function registerAuthRecovery(ctx, adapter) {
             return next();
         if (signal.aborted)
             return undefined;
-        const state = ctx.sessionProjections.stateOf(agent.session, 'sapAiCoreAuthRecovery');
+        const state = projection.stateOf(agent.session);
         if (!state || state['*'] || state[stateKey({ provider, turn, step })])
             return undefined;
         appendPluginRecord(agent.session, 'plugin:dsh-sap-ai-core/auth-recovery', { provider, turn, step, tokenGeneration: receipt.tokenGeneration, configGeneration: receipt.configGeneration, used: true });

@@ -13,11 +13,6 @@ declare module '@deepseek-ai/dsh-session' {
         'plugin:dsh-sap-ai-core/auth-recovery': RecoveryRecord;
     }
 }
-declare module '@deepseek-ai/dsh-session-projection' {
-    interface SessionProjectionStateMap {
-        sapAiCoreAuthRecovery: Record<string, boolean>;
-    }
-}
 /** Optional Agent integration; standalone llm.stream still makes exactly one attempt. */
-export declare function registerAuthRecovery(ctx: Context, adapter: SapAiCoreAdapter): void;
+export declare function registerAuthRecovery(ctx: Context, adapter: SapAiCoreAdapter): Promise<void>;
 export {};

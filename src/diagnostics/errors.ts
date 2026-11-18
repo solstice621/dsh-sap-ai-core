@@ -1,4 +1,5 @@
 import { LlmError, ProviderRequestId } from '@deepseek-ai/dsh-llm';
+import type { BuiltinLlmFailureCode } from '@deepseek-ai/dsh-llm';
 
 export type Phase = 'config' | 'credentials' | 'auth' | 'deployment' | 'inference' | 'stream';
 export interface ErrorFacts {
@@ -15,7 +16,8 @@ export class SapAiCoreError extends LlmError {
   readonly upstreamRequestId?: string;
 
   constructor(code: string, phase: Phase, reason: string, facts: ErrorFacts = {}) {
-    super(`SAP AI Core ${phase}: ${reason}`, code, {
+    // The runtime accepts provider-specific failure codes, including codes received from a DSH stream.
+    super(`SAP AI Core ${phase}: ${reason}`, code as BuiltinLlmFailureCode, {
       ...(facts.status === undefined ? {} : { status: facts.status }),
       ...(facts.requestId === undefined ? {} : { requestId: ProviderRequestId(facts.requestId) }),
       ...(facts.providerRetryAfterMs === undefined ? {} : { providerRetryAfterMs: facts.providerRetryAfterMs }),
