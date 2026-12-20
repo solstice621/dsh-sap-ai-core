@@ -104,4 +104,4 @@ SAP_AICORE_LIVE=1 node --import tsx scripts/test-kagent-live.ts \
 
 本地 kind Pod 脚本为 scripts/test-kubernetes-live.ts，必须显式提供 --connection、--kubeconfig、--context、--cluster、--kind。只接受本机 API 的 kind context。SAP_AICORE_LIVE=1 后用临时 Namespace/Secret 验证只读根目录、环境代理及真实 auth/deployment/stream，最多 1 次推理，随后删除 Namespace 和 Secret。构建镜像不含凭证。
 
-真实报告只保存脱敏统计至 .local，不进入 tgz 或 Git。本插件使用 [MIT 许可](LICENSE)，通过 GitHub 源码和 Release tgz 交付；未发布 npm。未验证的模型能力见 [兼容矩阵](docs/compatibility.md)。
+真实报告只保存脱敏统计至 .local，不进入 tgz 或 Git。本插件使用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 许可，通过 GitHub 源码和 Release tgz 交付；未发布 npm。未验证的模型能力见 [兼容矩阵](docs/compatibility.md)。

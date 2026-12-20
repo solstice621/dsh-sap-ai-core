@@ -57,7 +57,7 @@ prompt_tokens 包含缓存时会减去 cached_tokens，cacheRead 单独记；com
 
 ## 升级、回滚与发布准备
 
-npm run test:pack 生成版本化 tgz 和 artifacts/manifest.json（SHA-256、npm integrity、文件清单和干净 profile 结果）。本插件已使用 MIT 许可公开发布，许可文本见仓库和归档内的 LICENSE。GitHub Release 提供版本化 tgz、release-manifest.json 和 SHA256SUMS；未发布 npm。源码中的 dist 同步提交，支持禁用安装脚本的 GitHub 安装。
+npm run test:pack 生成版本化 tgz 和 artifacts/manifest.json（SHA-256、npm integrity、文件清单和干净 profile 结果）。本插件已使用 MITNC-1.0 许可公开发布，许可文本见仓库和归档内的 LICENSE。GitHub Release 提供版本化 tgz、release-manifest.json 和 SHA256SUMS；未发布 npm。源码中的 dist 同步提交，支持禁用安装脚本的 GitHub 安装。
 
 升级前保存当前包版本和归档校验值，并备份目标 profile 的 package.json、pnpm-lock.yaml、cordis.patch.yml。备份应限制访问权限；SAP 配置只保存凭证引用，Token 保留在进程内。先核对下载归档与该 Release 的 SHA256SUMS，再安装。
 
